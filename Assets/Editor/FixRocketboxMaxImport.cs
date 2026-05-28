@@ -41,22 +41,37 @@ public class FixRocketboxMaxImport : AssetPostprocessor
     {
         if (g.transform.Find("Bip02") != null) RenameBip(g);
 
-        Transform pelvis = g.transform.Find("Bip01").Find("Bip01 Pelvis");
-        if (pelvis == null) return;
-        Transform spine2 = pelvis.Find("Bip01 Spine").Find("Bip01 Spine1").Find("Bip01 Spine2");
-        Transform RClavicle = spine2.Find("Bip01 Neck").Find("Bip01 R Clavicle");
-        Transform LClavicle = spine2.Find("Bip01 Neck").Find("Bip01 L Clavicle");
+        Transform bip = g.transform.Find("Bip01");
+        if (bip == null) return;
 
-        pelvis.Find("Bip01 Spine").Find("Bip01 L Thigh").parent = pelvis;
-        pelvis.Find("Bip01 Spine").Find("Bip01 R Thigh").parent = pelvis;
+        Transform pelvis = bip.Find("Bip01 Pelvis");
+        if (pelvis == null) return;
+        Transform spine = pelvis.Find("Bip01 Spine");
+        if (spine == null) return;
+        Transform spine1 = spine.Find("Bip01 Spine1");
+        if (spine1 == null) return;
+        Transform spine2 = spine1.Find("Bip01 Spine2");
+        if (spine2 == null) return;
+        Transform neck = spine2.Find("Bip01 Neck");
+        if (neck == null) return;
+        Transform RClavicle = neck.Find("Bip01 R Clavicle");
+        Transform LClavicle = neck.Find("Bip01 L Clavicle");
+        if (RClavicle == null || LClavicle == null) return;
+
+        Transform leftThigh = spine.Find("Bip01 L Thigh");
+        Transform rightThigh = spine.Find("Bip01 R Thigh");
+        if (leftThigh != null) leftThigh.parent = pelvis;
+        if (rightThigh != null) rightThigh.parent = pelvis;
         LClavicle.parent = spine2;
         RClavicle.parent = spine2;
 
 
         LClavicle.rotation = new Quaternion(-0.7215106f, 0, 0, 0.6924035f);
         RClavicle.rotation = new Quaternion(0, -0.6925546f, 0.721365f, 0);
-        LClavicle.Find("Bip01 L UpperArm").rotation = new Quaternion(0, 0, 0, 0);
-        RClavicle.Find("Bip01 R UpperArm").rotation = new Quaternion(0, 0, 0, 0);
+        Transform leftUpperArm = LClavicle.Find("Bip01 L UpperArm");
+        Transform rightUpperArm = RClavicle.Find("Bip01 R UpperArm");
+        if (leftUpperArm != null) leftUpperArm.rotation = new Quaternion(0, 0, 0, 0);
+        if (rightUpperArm != null) rightUpperArm.rotation = new Quaternion(0, 0, 0, 0);
 
 
 
